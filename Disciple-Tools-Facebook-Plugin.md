@@ -1,4 +1,4 @@
-# Disciple Tools Version Control
+# Disciple Tools Facebook Plugin Control
 This repo hosts the public version control files necessary for triggering the remote updating of Disciple Tools.
 
 
