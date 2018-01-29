@@ -3,12 +3,12 @@ This is the documentation for remote updating of the Disciple Tools Starter Plug
 
 ## Steps for making a new release:
 
-1. Update version number in `disciple-tools-starter-plugin.php` and commit changes to Github.
+1. Update version number in `disciple-tools-webform.php` and commit changes to Github.
 1. Create a new release in GitHub with the new version number and release description. The description must have a description section, a 'version required' line, and 'version tested up to' line. ([See  example](https://github.com/DiscipleTools/disciple-tools-version-control/blob/master/README.md#example-of-a-github-release-description))
-1. Download master [.zip](https://github.com/DiscipleTools/disciple-tools-starter-plugin/archive/master.zip) from Github repo, rename .zip to `disciple-tools-starter-plugin.zip`, and attach this zip file to the newly created version release.
+1. Download master [.zip](https://github.com/DiscipleTools/disciple-tools-webform/archive/master.zip) from Github repo, rename .zip to `disciple-tools-webform.zip`, and attach this zip file to the newly created version release.
 1. Final Step (must be last), update `disciple-tools-theme-version-control.json`. This .json file needs updated in two places. ([see example](https://github.com/DiscipleTools/disciple-tools-version-control/blob/master/README.md#example-of-updating-the-disciple-tools-theme-version-controljson))
 
-## Example of the disciple-tools-starter-plugin.php update:
+## Example of the disciple-tools-webform.php update:
 ```
 /**
  * Plugin Name: Disciple Tools - Starter_Plugin
@@ -30,14 +30,14 @@ This is the documentation for remote updating of the Disciple Tools Starter Plug
 ```
 
 
-## Example of updating the disciple-tools-starter-plugin-version-control.json:
+## Example of updating the disciple-tools-webform-version-control.json:
 ```
 {
   "name": "Disciple Tools - Starter Plugin",
   "version": "0.1.0", {<--UPDATE THIS}
-  "download_url": "https://github.com/DiscipleTools/disciple-tools-demo-content/releases/download/0.1.0{<--UPDATE THIS}/disciple-tools-starter-plugin.zip",
+  "download_url": "https://github.com/DiscipleTools/disciple-tools-demo-content/releases/download/0.1.0{<--UPDATE THIS}/disciple-tools-webform.zip",
 
-  "homepage": "https://github.com/DiscipleTools/disciple-tools-starter-plugin",
+  "homepage": "https://github.com/DiscipleTools/disciple-tools-webform",
   "requires": "4.7",
   "tested": "4.9.2",
   "last_updated": "2018-1-24 00:00:00",
@@ -69,7 +69,7 @@ This is the documentation for remote updating of the Disciple Tools Starter Plug
 ## Mechanics of the updating system:
 If a theme is hosted in the Wordpress directory, it has native access to the updating system inside the Wordpress software. But if the theme is not hosted inside the directory, and is therefore remotely hosted, then an additional system must be used to trigger and deliver updates to the native updating system inside the Wordpress software. This is what is required for Disciple Tools, because the requirements for hosting inside the Wordpress Directory to severly limit the implementation of the Disciple Tools system. (For example, not using custom tables for which Disciple Tools requires 6.)
 
-The system for managing the remote update in Disciple Tools uses the library `plugin-update-checker`, which is found inside `disciple-tools-starter-plugin/admin/libraries/`.
+The system for managing the remote update in Disciple Tools uses the library `plugin-update-checker`, which is found inside `disciple-tools-webform/admin/libraries/`.
 
 This library is called from a class loaded in the `functions.php` file. 
 ```
@@ -77,14 +77,14 @@ if ( ! class_exists( 'Puc_v4_Factory' ) ) {
             require( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' );
         }
         Puc_v4_Factory::buildUpdateChecker(
-            'https://raw.githubusercontent.com/DiscipleTools/disciple-tools-version-control/master/disciple-tools-starter-plugin-control.json',
+            'https://raw.githubusercontent.com/DiscipleTools/disciple-tools-version-control/master/disciple-tools-webform-control.json',
             __FILE__,
-            'disciple-tools-starter-plugin'
+            'disciple-tools-webform'
         );
 ```
 
-When the Disciple_Tools class is loaded it checkes the .json url hosted here to see if there is a version update published. If there is, then the class downloads the .zip file hosted in the releases of Disciple-Tools-Theme and pulls the `disciple-tools-starter-plugin.zip` which should be prepared as part of the release.
+When the Disciple_Tools class is loaded it checkes the .json url hosted here to see if there is a version update published. If there is, then the class downloads the .zip file hosted in the releases of Disciple-Tools-Theme and pulls the `disciple-tools-webform.zip` which should be prepared as part of the release.
 
 This file is downloaded and goes through the native updating process built into the Wordpress software.
 
-Fortunately, Github allows for raw hosting of .json files through its [RAW file view](https://raw.githubusercontent.com/DiscipleTools/disciple-tools-version-control/master/disciple-tools-starter-plugin-version-control.json), which makes hosting this .json version file here a great option, even thought it could be hosted on any public server.
+Fortunately, Github allows for raw hosting of .json files through its [RAW file view](https://raw.githubusercontent.com/DiscipleTools/disciple-tools-version-control/master/disciple-tools-webform-version-control.json), which makes hosting this .json version file here a great option, even thought it could be hosted on any public server.
