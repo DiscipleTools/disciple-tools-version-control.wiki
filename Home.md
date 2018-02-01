@@ -1,7 +1,7 @@
 ## Themes
-1. [How to Update Disciple Tools Theme](How-to-Update-Disciple-Tools-Theme.md)
+1. [How to Update Disciple Tools Theme](https://github.com/DiscipleTools/disciple-tools-version-control/wiki/How-to-Update-Disciple-Tools-Theme)
 
 ## Plugins
-1. [How to Update the Starter Plugin](How-to-Update-the-Starter-Plugin.md)
-1. [How to Update the Webform Plugin](How-to-Update-Disciple-Tools-Webform-Plugin.md)
+1. [How to Update the Starter Plugin](https://github.com/DiscipleTools/disciple-tools-version-control/wiki/How-to-Update-the-Starter-Plugin)
+1. [How to Update the Webform Plugin](https://github.com/DiscipleTools/disciple-tools-version-control/wiki/How-to-Update-Disciple-Tools-Webform-Plugin)
 
